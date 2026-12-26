@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 116">
+ <defs>
+  <linearGradient id="side" x1="0" x2=".6" y1="0" y2="1">
+   <stop stop-color="#ffb59a"/><stop offset=".4" stop-color="#fe4560"/><stop offset=".8" stop-color="#d21838"/><stop offset="1" stop-color="#fa3152"/>
+  </linearGradient>
+  <radialGradient id="red" cx=".35" cy=".12" r=".9">
+   <stop stop-color="#ff8980"/><stop offset=".42" stop-color="#ff4a58"/><stop offset=".87" stop-color="#ff2048"/><stop offset="1" stop-color="#ed274b"/>
+  </radialGradient>
+  <linearGradient id="white" x2=".35" y2="1">
+    <stop stop-color="white"/><stop offset=".68" stop-color="#fffaf8"/><stop offset="1" stop-color="#ffe0e3"/>
+  </linearGradient>
+  <filter id="soft" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
+  <path id="bubble" d="M36 8 Q58 6 85 8 Q113 9 115 36 Q116 48 115 60 Q113 84 89 86 L80 87 C73 87 69 102 62 103 S49 88 43 88 L32 88 Q8 86 7 62 Q5 48 7 34 Q9 10 36 8Z"/>
+  <path id="love" d="M60 69C57 69 34 54 33 41C32 26 49 19 59 31Q60 32 61 31C72 18 89 26 88 40C87 53 65 69 60 69Z"/>
+ </defs>
+ <use href="#bubble" x="2" y="4" fill="url(#side)"/>
+ <use href="#bubble" fill="url(#red)"/>
+ <path d="M12 47Q10 14 37 13Q67 10 92 14" stroke="white" stroke-width="4" opacity=".42" fill="none" filter="url(#soft)"/>
+ <use href="#love" x="1" y="6" fill="#bf183b" filter="url(#soft)"/>
+ <use href="#love" y="2.5" x="1" fill="#ffc1cc"/>
+ <use href="#love" fill="url(#white)"/>
+</svg>

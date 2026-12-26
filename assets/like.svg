@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 124">
+ <defs>
+  <linearGradient id="edge" x1="0" x2=".3" y1="0" y2="1">
+   <stop stop-color="#a0cfff"/><stop offset=".52" stop-color="#337bff"/><stop offset="1" stop-color="#0743bc"/>
+  </linearGradient>
+  <radialGradient id="face" cx=".37" cy=".13" r=".95">
+   <stop stop-color="#77caff"/><stop offset=".4" stop-color="#419cff"/><stop offset=".88" stop-color="#1666ff"/><stop offset="1" stop-color="#387bff"/>
+  </radialGradient>
+  <linearGradient id="hand" x1=".2" x2=".6" y2="1">
+   <stop stop-color="#fff"/><stop offset=".72" stop-color="#fbfcff"/><stop offset="1" stop-color="#dceaff"/>
+  </linearGradient>
+  <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <path id="thumb" d="M30 56 Q30 52 34 52 H40Q44 52 44 56V83Q44 87 40 87H34Q30 87 30 83Z M49 56C49 52 62 44 63 31Q64 25 70 27C78 30 75 42 73 49L87 49C95 49 96 56 93 61L87 80Q85 87 78 87H58Q49 86 49 82Z"/>
+ </defs>
+ <circle cx="61" cy="65" r="54" fill="url(#edge)"/>
+ <circle cx="63" cy="60" r="54" fill="url(#face)"/>
+ <path d="M15 50C19 24 45 6 71 11" fill="none" stroke="#fff" stroke-width="3" opacity=".53" filter="url(#blur)"/>
+ <use href="#thumb" fill="#124cba" y="6" filter="url(#blur)"/>
+ <use href="#thumb" fill="#c3ddff" y="3"/>
+ <use href="#thumb" fill="url(#hand)"/>
+</svg>
