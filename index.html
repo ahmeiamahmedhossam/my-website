@@ -75,12 +75,19 @@
             <clipPath id="frame"><path d="M73 322a227 227 0 0 0 454 0V0H73Z"/></clipPath>
             <path id="silhouette" d="M0 855C50 833 102 819 158 793L282 744Q320 716 352 678Q362 664 373 659L373 618Q360 591 352 561C342 580 312 573 312 552Q299 510 301 455Q304 420 330 438C334 403 324 315 330 260Q333 242 350 224Q370 190 410 169Q444 148 465 145L503 138L565 141Q614 142 642 169Q667 179 699 211Q714 228 717 255Q731 299 725 345Q719 408 719 455Q748 430 741 489Q734 533 724 559Q727 590 695 580Q684 619 661 646L660 671Q685 707 736 744Q923 811 1037 859Q1064 849 1075 945L1086 968V1448H0Z"/>
             <clipPath id="cutout"><use href="#silhouette"/></clipPath>
-            <linearGradient id="sun" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff8235"/><stop offset=".78" stop-color="#ff5b13"/></linearGradient>
+            <radialGradient id="sun" cx="49%" cy="41%" r="57%">
+              <stop offset=".32" stop-color="#fffbe2"/>
+              <stop offset=".47" stop-color="#ffe9af"/>
+              <stop offset=".69" stop-color="#ffaf57"/>
+              <stop offset=".9" stop-color="#ff732a"/>
+              <stop offset="1" stop-color="#ff601d"/>
+            </radialGradient>
           </defs>
-          <circle cx="300" cy="322" r="227" fill="url(#sun)"/>
+          <circle cx="300" cy="322" r="227" fill="#ff601d"/>
+          <circle cx="300" cy="322" r="227" fill="url(#sun)" opacity=".92"/>
           <g clip-path="url(#frame)">
             <g transform="translate(71 -13) scale(.426)">
-              <use href="#silhouette" stroke="#fffdf6" stroke-width="24" fill="#fffdf6" stroke-linejoin="round"/>
+              <use href="#silhouette" stroke="#fffdf6" stroke-width="16" fill="#fffdf6" stroke-linejoin="round"/>
               <image href="assets/ahmed.png" width="1086" height="1448" clip-path="url(#cutout)" class="photo"/>
             </g>
           </g>
