@@ -136,12 +136,12 @@ h1:lang(en) { white-space: normal; font-size: clamp(64px,6.7vw,96px); line-heigh
 .ribbon { background: var(--ink); color: var(--paper); width: 100%; overflow: hidden; padding-block: clamp(19px,1.72vw,28px); }
 .ticker, .topics, .topics span { display: flex; flex: none; width: max-content; align-items: center; }
 .topics span { font-size: clamp(20px,1.67vw,28px); font-weight: 550; line-height: 1.5; letter-spacing: -.015em; }
-.topics span::after { content: ""; width: 1.1em; height: 1.1em; background: var(--orange); margin-inline: clamp(28px,3.1vw,53px); clip-path: polygon(41% 0,59% 0,59% 29%,79% 8%,92% 21%,71% 41%,100% 41%,100% 59%,71% 59%,92% 79%,79% 92%,59% 71%,59% 100%,41% 100%,41% 71%,21% 92%,8% 79%,29% 59%,0 59%,0 41%,29% 41%,8% 21%,21% 8%,41% 29%); }
+.topics span::after { content: ""; width: .4em; height: .4em; border-radius: 50%; background: var(--orange); margin-inline: clamp(28px,3.1vw,53px); }
 
 .block { padding-block: clamp(78px,7vw,116px); }
 .block + .block { border-top: 1px solid var(--line); }
 h2 { gap: .42em; font-size: clamp(34px,3.25vw,52px); line-height: 1.4; font-weight: 720; letter-spacing: -.045em; }
-.burst { color: var(--orange); width: .77em; height: .77em; }
+.section-icon { color: var(--orange); width: .94em; height: .94em; stroke-width: 1.85; }
 .text-link { display: inline-flex; gap: 11px; font-size: 15px; font-weight: 550; padding: 9px 0; border-bottom: 1px solid; }
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2vw,32px); margin-top: 41px; }
 .card { display: block; text-align: start; border-radius: 18px; }
@@ -160,6 +160,23 @@ h2 { gap: .42em; font-size: clamp(34px,3.25vw,52px); line-height: 1.4; font-weig
 .card-info { margin-top: 20px; }
 .card-info b { letter-spacing: -.04em; font-size: clamp(25px,2vw,35px); }
 .category { color: var(--soft); font-size: 14px; display: block; margin-top: 4px; line-height: 1.7; }
+.certificate { cursor: zoom-in; }
+.certificate-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.34;
+  padding: 6%;
+  background: #eeede7;
+  border-radius: 20px;
+}
+.certificate-frame img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 3px #1b202d26, 0 9px 20px #1b202d1f;
+  transition: transform .4s var(--easing);
+}
+.certificate .card-info { gap: 10px; }
+.certificate .card-info b { font-size: clamp(17px,1.55vw,23px); line-height: 1.5; text-wrap: balance; }
 .circle, .step { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #cccac3; border-radius: 50%; flex-shrink: 0; }
 .split,.about { display: grid; grid-template-columns: 35% 1fr; gap: 7%; align-items: start; }
 .services-list { border-top: 1px solid var(--line); }
@@ -168,9 +185,12 @@ summary { display: flex; align-items: center; gap: 20px; padding-block: 26px; li
 summary::-webkit-details-marker { display: none; }
 summary small { font-size: 15px; color: var(--soft); font-weight: 500; width: 20px; }
 summary .icon { margin-inline-start: auto; transition: transform .25s; }
-details[open] .icon { transform: rotate(45deg); color: #ef5415; }
+details[open] summary .icon { transform: rotate(45deg); color: #ef5415; }
 details p,.about p,#project-story { font-size: 16px; color: var(--soft); line-height: 2; text-wrap: pretty; }
 details p { margin-inline: 40px 8%; padding-bottom: 27px; }
+details:has(.video-link) p { padding-bottom: 8px; }
+.video-link { margin-inline-start: 40px; margin-bottom: 24px; }
+.video-link .icon { color: #d4490b; }
 .about { align-items: center; padding-inline: 4%; gap: 10%; }
 .snapshot { margin: 8px 5%; border: 12px solid white; padding-bottom: 28px; background: white; box-shadow: 0 10px 30px #4b381a1a,0 1px 3px #4b381a19; rotate: -5deg; position: relative; }
 .snapshot img { width: 100%; aspect-ratio: .85; object-fit: cover; }
@@ -189,7 +209,23 @@ footer { background: var(--ink); color: var(--paper); }
 .contact-options .outline { border-color: var(--paper); }
 .foot { gap: 15px; padding-block: 26px; border-top: 1px solid #3f3f3d; color: #c7c7be; font-size: 14px; }
 .foot a { gap: 10px; }
-/* Project and contact dialogs */
+.whatsapp-float {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: clamp(16px, 1.8vw, 32px);
+  bottom: calc(clamp(16px, 1.8vw, 32px) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #119c57;
+  color: white;
+  box-shadow: 0 0 0 2px white, 0 5px 18px #052e1a38;
+  transition: transform .25s var(--easing), background .2s;
+}
+.whatsapp-float .icon { width: 58%; height: 58%; stroke-width: 1.7; }
+/* Project, certificate and contact dialogs */
 html:has(dialog[open]) { overflow: hidden; }
 dialog { width: min(92%, 850px); max-width: none; max-height: 91dvh; padding: 28px 32px; border: none; color: var(--ink); background: var(--paper); border-radius: 26px; overscroll-behavior: contain; }
 dialog::backdrop { background: #11110fc4; backdrop-filter: blur(6px); }
@@ -213,6 +249,15 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
 .previous:dir(ltr), .next:dir(rtl) { transform: rotate(180deg); }
 .dialog-foot { margin-top: 15px; }
 #slide-count { font-size: 16px; font-weight: 550; }
+#project-dialog:not(.showing-certificates) #certificate-zoom,
+.showing-certificates :is(#project-story, #project-full, #expand .icon) { display: none; }
+#project-dialog.showing-certificates { width: min(94%, 1150px); }
+.showing-certificates .dialog-heading { gap: 14px; margin-bottom: 16px; }
+.showing-certificates #project-name { font-size: clamp(18px, 2.2vw, 28px); }
+.showing-certificates #slide { height: min(60dvh, 57vw); background: transparent; border-radius: 0; }
+.showing-certificates .dialog-foot { margin-top: 8px; }
+#certificate-zoom { border-bottom: none; }
+#certificate-zoom .icon { color: #d4490b; }
 #numbers { width: min(92%,445px); }
 #numbers h2 { font-size: 21px; }
 #numbers .dialog-heading { margin-bottom: 20px; }
@@ -228,6 +273,8 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
   .social a:hover, .social button:hover, #language:hover, .text-link:hover, .email:hover, .foot a:hover, summary:hover .icon { color: #e25113; }
   .social a:hover, .social button:hover { transform: translateY(-3px); }
   .phone:hover { background: #d8efdf; }
+  .whatsapp-float:hover { transform: translateY(-3px); background: #078347; }
+  .certificate:hover img { transform: scale(1.045); }
   .card:hover .cover img:last-child { transform: scale(1.08); box-shadow: 0 18px 30px #0003; }
   .card:hover .cover:not(.scratch) img:first-child { transform: translate(-66%,8%) rotate(-13deg); }
   .card:hover .cover:not(.scratch) img:nth-child(2) { transform: translate(66%,8%) rotate(13deg); }
@@ -236,6 +283,13 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
 @media (min-width: 961px) {
   :lang(en).hero { grid-template-columns: 53% 47%; }
   h1:lang(en) .surname { display: table; }
+}
+@media (min-width: 761px) {
+  .showing-certificates figure { margin-inline: 58px; }
+  .contact-main, .foot { padding-inline-end: max(0px, 94px - (100vw - 100%) / 2); }
+}
+@media (max-width: 1200px) {
+  nav { position: static; transform: none; }
 }
 @media (max-width: 1120px) {
   .wrap { width: 90%; }
@@ -259,7 +313,7 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
   .hero-actions .button .icon { width: 17px; }
   .art { width: 107%; justify-self: center; }
   .bar { min-height: 76px; }
-  nav { position: static; transform: none; gap: 19px; }
+  nav { gap: 19px; }
   nav a { font-size: 13px; }
   #language { font-size: 14px; }
   .contact-main { flex-direction: column; align-items: flex-start; }
@@ -321,11 +375,13 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
   summary small { font-size: 14px; }
   details p,.about p { font-size: 15px; }
   details p { margin-inline: 32px 2%; }
+  .video-link { margin-inline-start: 32px; font-size: 14px; }
   .snapshot { width: 65%; max-width: 275px; margin-inline: auto; }
   .about { gap: 40px; }
   .contact-main { padding-block: 55px; }
   .contact-options .button { font-size: 14px; min-height: 48px; padding-inline: 20px; gap: 10px; }
-  .foot { font-size: 12px; }
+  .whatsapp-float { width: 50px; height: 50px; }
+  .foot { font-size: 12px; padding-inline-end: 0; padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
   dialog { border-radius: 20px; padding: 18px; }
   .dialog-heading h2 { font-size: 26px; }
   #project-story, #project-story:lang(en) { font-size: 14px; line-height: 1.8; margin-top: 14px; }
@@ -335,6 +391,7 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
   #expand { grid-area: 1/1/2/4; }
   #slide { height: auto; width: 100%; max-height: 46dvh; border-radius: 9px; }
   #slide.square { aspect-ratio: 1; }
+  .showing-certificates #slide { height: min(60vw, 46dvh); }
   figcaption { grid-area: 2/2; margin: 0 8px; font-size: 13px; }
   .previous { grid-area: 2/1; }
   .next { grid-area: 2/3; }
@@ -343,6 +400,8 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
 }
 @media (max-width: 380px) {
   .wrap { width: 91%; }
+  .social { gap: 8px; }
+  .social-rule { width: 20px; }
   .controls { gap: 12px; }
   .header-cta { padding: 0 11px; }
   .hero-actions .button { padding-inline: 11px; gap: 7px; }
@@ -356,7 +415,6 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
 @keyframes float { 50% { transform: translateY(-9%) rotate(5deg); } }
 @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes turn { to { transform: rotate(90deg); } }
 @media (prefers-reduced-motion: no-preference) {
   .intro, .art { animation: in .65s var(--easing) backwards; }
   .art { animation-delay: .08s; }
@@ -365,7 +423,6 @@ figcaption { min-height: 1.65em; margin-top: 13px; font-size: 14px; color: #4747
   .like img { animation: float 5.6s -.9s ease-in-out infinite reverse; }
   .ticker { animation: move-strip 42s linear infinite; }
   dialog[open],details[open] p,nav.open { animation: in .28s var(--easing); }
-  .block.visible .burst { animation: turn 1.2s var(--easing); }
   .block.visible .card { animation: in .6s var(--easing) backwards; }
   .block.visible .card:nth-child(2) { animation-delay: .1s; }
   .block.visible .card:nth-child(3) { animation-delay: .2s; }

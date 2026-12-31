@@ -91,7 +91,7 @@ function setLanguage(lang) {
   langButton.querySelector('span').textContent = english ? 'العربية' : 'English';
   langButton.setAttribute('aria-label',english ? 'التبديل للعربية' : 'Switch to English');
   document.title = english ? 'Ahmed Al-Shershaby | Social Media Specialist' : 'أحمد الشرشابي | أخصائي سوشيال ميديا';
-  description.content = english ? 'Selected social media, copywriting, content strategy and campaign work by Ahmed Al-Shershaby.' : arDescription;
+  description.content = english ? 'Explore Ahmed Al-Shershaby’s certificates, social media projects, copywriting, content strategy and AI video production services.' : arDescription;
 }
 try { if (localStorage.getItem('portfolio-lang') === 'en') setLanguage('en'); } catch {}
 langButton.addEventListener('click', () => {
@@ -101,27 +101,47 @@ langButton.addEventListener('click', () => {
 
 const projectDialog = $('#project-dialog');
 const image = $('#slide');
-let project;
+let slides = [];
 let slideIndex = 0;
 function showSlide(n) {
-  const total = project.slides.length;
+  const total = slides.length;
   slideIndex = (n + total) % total;
-  const [file,ar,en] = project.slides[slideIndex];
-  const caption = root.lang === 'ar' ? ar : en;
-  image.classList.toggle('square',!file.endsWith('.webp'));
-  image.src = 'assets/work/' + file;
-  image.alt = project.name + ' — ' + caption;
+  const {src, title, caption, square} = slides[slideIndex];
+  $('#project-name').textContent = title;
+  image.classList.toggle('square',!!square);
+  image.src = src;
+  image.alt = title + ' — ' + caption;
   $('#slide-caption').textContent = caption;
   $('#slide-count').textContent = String(slideIndex + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
 }
-$$('[data-project]').forEach(button => button.addEventListener('click', () => {
-  project = projects[button.dataset.project];
-  $('#project-name').textContent = project.name;
-  $('#project-story').textContent = project[root.lang];
-  $('#project-full').href = 'https://drive.google.com/file/d/' + project.drive + '/view';
-  showSlide(0);
+function openGallery(items, index, project) {
+  slides = items;
+  projectDialog.classList.toggle('showing-certificates',!project);
+  $('#project-name').dir = project ? 'ltr' : root.dir;
+  $('#project-story').textContent = project ? project[root.lang] : '';
+  if (project) $('#project-full').href = 'https://drive.google.com/file/d/' + project.drive + '/view';
+  else $('#project-full').removeAttribute('href');
+  showSlide(index);
   projectDialog.showModal();
   projectDialog.scrollTop = 0;
+}
+$$('[data-project]').forEach(button => button.addEventListener('click', () => {
+  const project = projects[button.dataset.project];
+  const items = project.slides.map(([file,ar,en]) => ({
+    src: 'assets/work/' + file, title: project.name,
+    caption: root.lang === 'ar' ? ar : en, square: !file.endsWith('.webp')
+  }));
+  openGallery(items,0,project);
+}));
+const certificates = $$('.certificate');
+certificates.forEach((card,index) => card.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const items = certificates.map(link => ({
+    src: link.href, title: link.querySelector('b').textContent,
+    caption: link.querySelector('.category').textContent
+  }));
+  openGallery(items,index);
 }));
 $('.previous').addEventListener('click', () => showSlide(slideIndex - 1));
 $('.next').addEventListener('click', () => showSlide(slideIndex + 1));
@@ -136,7 +156,7 @@ let start;
 let swiped = false;
 const zoom = $('#zoom');
 const enlarged = $('.pan img');
-$('#expand').addEventListener('click', () => {
+function enlargeSlide() {
   if (swiped) return;
   enlarged.src = image.src;
   enlarged.alt = image.alt;
@@ -144,7 +164,9 @@ $('#expand').addEventListener('click', () => {
   zoom.showModal();
   const pan = $('.pan');
   pan.scrollTo((pan.scrollWidth - pan.clientWidth) / 2, 0);
-});
+}
+$('#expand').addEventListener('click', enlargeSlide);
+$('#certificate-zoom').addEventListener('click', enlargeSlide);
 enlarged.addEventListener('click', () => zoom.close());
 image.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
 image.addEventListener('touchend', e => {
